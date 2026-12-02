@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package hipstershop;
+
+option go_package = "ds.exercise.com/03_Communication/genproto/warehousemanagement/warehousemanagementpb";
+
+import "common/common.proto";
+
+// ------------Warehouse management------------------
+
+service WarehouseManagement {
+  rpc CreateNewProduct (CreateWarehouseProductRequest) returns (CreateWarehouseProductResponse);
+
+  // TODO: add update stock rpc
+}
+
+message CreateWarehouseProductRequest {
+  string name = 1;
+  string description = 2;
+  Money price_usd = 3;
+  repeated string categories = 4;
+  int64 initial_stock = 5;
+}
+
+message CreateWarehouseProductResponse {
+  WarehouseProduct product = 1;
+}
+
+message WarehouseProduct {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  Money price_usd = 4;
+  repeated string categories = 5;
+}
+
+// TODO: add messages used in update stock rpc

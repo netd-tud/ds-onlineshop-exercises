@@ -1,0 +1,22 @@
+{
+  "custom-warehousemanagement-addr": "localhost:50000",
+  "username": "isabellal",
+  "password": "isabellal",
+  "caller-id": your-matriculation-nr,
+  "action": "create",
+  "create_product": {
+    "name": "",
+    "description": "",
+    "price_usd": {
+      "currency_code": "",
+      "units": 1,
+      "nanos": 990000000
+    },
+    "categories": ["clothing"],
+    "initial_stock": 0
+  },
+  "update_stock": {
+    "id": "",
+    "delta": 0
+  }
+}

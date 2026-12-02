@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package hipstershop;
+
+option go_package = "ds.exercise.com/03_Communication/genproto/productcatalog;productcatalogpb";
+
+import "common/common.proto";
+
+service ProductCatalogService {
+  rpc CreateNewProduct(CreateNewProductRequest) returns (CreateNewProductResponse);
+}
+
+message Product {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  string picture = 4;
+  Money price_usd = 5;
+  repeated string categories = 6;
+}
+
+message CreateNewProductRequest {
+  string name = 1;
+  string description = 2;
+  Money price_usd = 3;
+  repeated string categories = 4;
+  string id = 5;
+}
+
+message CreateNewProductResponse {
+  Product product = 1;
+}

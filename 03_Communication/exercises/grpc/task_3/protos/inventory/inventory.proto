@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package hipstershop;
+
+option go_package = "ds.exercise.com/03_Communication/genproto/inventory;inventorypb";
+
+service InventoryService {
+  rpc CreateNewInventoryProduct(CreateNewInventoryProductRequest) returns (CreateNewInventoryProductResponse);
+}
+
+message InventoryProduct {
+  string id = 1;
+  int64 stock = 2;
+}
+
+message CreateNewInventoryProductRequest {
+  string id = 1;
+  int64 initial_stock = 2;
+}
+
+message CreateNewInventoryProductResponse {
+  InventoryProduct product = 1;
+}
